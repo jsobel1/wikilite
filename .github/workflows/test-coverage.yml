@@ -23,6 +23,22 @@ jobs:
           needs: coverage
 
       - name: Test coverage
-        run: Rscript -e 'covr::codecov(quiet = FALSE)'
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: |
+          cov <- covr::package_coverage(
+            quiet = FALSE,
+            clean = FALSE,
+            install_path = file.path(normalizePath(Sys.getenv("RUNNER_TEMP"), winslash = "/"), "package")
+          )
+          print(cov)
+          covr::to_cobertura(cov)
+        shell: Rscript {0}
+
+      # Upload is best-effort: without a CODECOV_TOKEN secret the upload is
+      # skipped with a warning instead of failing the job.
+      - uses: codecov/codecov-action@v5
+        with:
+          files: ./cobertura.xml
+          plugins: noop
+          disable_search: true
+          fail_ci_if_error: false
+          token: ${{ secrets.CODECOV_TOKEN }}
