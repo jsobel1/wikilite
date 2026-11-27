@@ -1,6 +1,26 @@
 # CRAN submission comments -- wikilite 0.2.2
 
-## Resubmission
+## Resubmission (response to CRAN review, 2026-11-27)
+
+This is a resubmission addressing the review of 27/11/2026 (L. Hochhauser):
+
+* Added a `\value` section to `pkg.env.Rd`. `pkg.env` is an exported
+  object (not a function); the new section documents its class
+  (`environment`), its contents (length-one character regular expressions
+  and the named character vector `regexp_list`) and how the patterns are
+  used. All other exported functions already document their return value.
+
+## Test environments
+
+* Local Ubuntu 26.04.1 LTS, R 4.5.2 -- 0 errors, 0 warnings, 1 NOTE
+
+## R CMD check results
+
+`R CMD check --as-cran` returns 0 ERRORs / 0 WARNINGs / 1 NOTE:
+
+* "New submission" -- this is a new package.
+
+## Previous resubmission (response to CRAN review, 28/10/2026)
 
 This is a resubmission addressing the review of 28/10/2026 (L. Hochhauser):
 
@@ -13,16 +33,16 @@ This is a resubmission addressing the review of 28/10/2026 (L. Hochhauser):
   (`R_USER_CACHE_DIR`) and the default graphics device to `tempdir()`.
   The optional disk cache uses `tools::R_user_dir("wikilite", "cache")`.
 
-## Test environments
+### Test environments (previous submission)
 
 * Local Windows 11, R 4.2.3 (ucrt) -- 0 errors, 1 warning, 0 NOTEs
 * win-builder: R-devel (planned)
 
-## R CMD check results
+### R CMD check results (previous submission)
 
 Local `R CMD check` returns **0 ERRORs / 0 NOTEs / 1 WARNING**.
 
-### Expected WARNING
+#### Expected WARNING (previous submission)
 
 * "LaTeX errors when creating PDF version of manual" -- Windows-only
   artefact caused by hyperlinks in the PDF index interacting with the

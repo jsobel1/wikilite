@@ -5,6 +5,8 @@
 * `export_doi_to_bib()` no longer has a default `file_name`; all examples,
   vignettes and tests now write only to `tempdir()`.
 * Tests redirect the disk cache and graphics device to `tempdir()`.
+* Documented the value of the exported `pkg.env` object (`\value` in
+  `pkg.env.Rd`).
 
 # wikilite 0.2.0
 
