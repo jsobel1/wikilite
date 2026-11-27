@@ -26,6 +26,18 @@
 #' }
 #'
 #' @format An \code{environment}.
+#' @return \code{pkg.env} is not a function and is not called; it is an object
+#'   of class \code{environment} that is created when the package is loaded.
+#'   Each object stored in it is a regular expression pattern: the
+#'   \code{*_regexp} elements (e.g. \code{pkg.env$doi_regexp}) are
+#'   length-one \code{character} vectors, and \code{pkg.env$regexp_list} is a
+#'   named \code{character} vector whose names identify the citation type
+#'   (e.g. \code{"doi_regexp"}, \code{"journal_regexp"}) and whose values are
+#'   the corresponding patterns.  These strings are meant to be passed as the
+#'   \code{citation_regexp} argument of
+#'   \code{\link{get_regex_citations_in_wiki_table}} (or as the
+#'   \code{pattern} of \pkg{stringr} matching functions) to locate the
+#'   matching citations in Wikipedia wikitext.
 #' @export
 pkg.env <- new.env(parent = emptyenv())
 
